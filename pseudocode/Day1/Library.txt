@@ -1,0 +1,23 @@
+LIBRARY MEMBERSHIP TRACKER
+
+Create a class Member with attributes like name, ID, membership date. Add methods to check membership validity.
+
+Start
+Class Member:
+           Attributes:
+               iD
+               Name
+               membershipDate
+Constructor Member(iD, name, membershipDate)
+         SET this.name = name
+         SET this.iD = iD
+         SET this.membershipDate = membershipDate
+
+ Method isValid(currentDate):
+        expiryDate = membershipDate + 1 year
+
+        If currentDate <= expiryDate:
+            Return True
+        Else:
+            Return False
+

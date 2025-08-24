@@ -1,0 +1,29 @@
+
+ABSTRACT CLASS Crop
+    METHOD waterRequirement()
+    METHOD harvest()
+
+CLASS Rice EXTENDS Crop
+    METHOD waterRequirement()
+        PRINT "Rice needs a lot of water"
+
+    METHOD harvest()
+        PRINT "Rice is harvested in 3 months"
+
+CLASS Wheat EXTENDS Crop
+    METHOD waterRequirement()
+        PRINT "Wheat needs moderate water"
+
+    METHOD harvest()
+        PRINT "Wheat is harvested in 4 months"
+
+CLASS SmartFarmingMain
+    METHOD main()
+        crop1 = new Rice()
+        crop2 = new Wheat()
+
+        crop1.waterRequirement()
+        crop1.harvest()
+
+        crop2.waterRequirement()
+        crop2.harvest()

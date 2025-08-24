@@ -1,0 +1,60 @@
+CLASS Customer
+    ATTRIBUTES:
+        name
+        address
+
+    CONSTRUCTOR(name, address)
+        this.name = name
+        this.address = address
+
+
+CLASS Restaurant
+    ATTRIBUTES:
+        name
+        location
+
+    CONSTRUCTOR(name, location)
+        this.name = name
+        this.location = location
+
+
+CLASS DeliveryBoy
+    ATTRIBUTES:
+        name
+        phone
+
+    CONSTRUCTOR(name, phone)
+        this.name = name
+        this.phone = phone
+
+
+CLASS Order
+    ATTRIBUTES:
+        customer : Customer
+        restaurant : Restaurant
+        deliveryBoy : DeliveryBoy
+        foodItem
+
+    CONSTRUCTOR(customer, restaurant, deliveryBoy, foodItem)
+        this.customer = customer
+        this.restaurant = restaurant
+        this.deliveryBoy = deliveryBoy
+        this.foodItem = foodItem
+
+    METHOD displayOrderDetails()
+        PRINT "Order Details:"
+        PRINT "Customer: " + customer.name + ", Address: " + customer.address
+        PRINT "Restaurant: " + restaurant.name + ", Location: " + restaurant.location
+        PRINT "Food Item: " + foodItem
+        PRINT "Delivery Boy: " + deliveryBoy.name + ", Phone: " + deliveryBoy.phone
+
+
+CLASS FoodDeliverySystemMain
+    METHOD main()
+        customer = new Customer(name, address)
+        restaurant = new Restaurant(name, location)
+        deliveryBoy = new DeliveryBoy(name, phone)
+
+        order = new Order(customer, restaurant, deliveryBoy, foodItem)
+
+        order.displayOrderDetails()

@@ -1,0 +1,59 @@
+START
+
+INTERFACE Searchable
+    METHOD search(keyword)
+
+INTERFACE Printable
+    METHOD print()
+
+
+CLASS MedicalReport IMPLEMENTS Searchable, Printable
+    ATTRIBUTES: reportId, patientName, content
+
+    CONSTRUCTOR(reportId, patientName, content)
+        SET this.reportId = reportId
+        SET this.patientName = patientName
+        SET this.content = content
+
+    METHOD search(keyword)
+        IF keyword IN content
+            PRINT "Keyword found in report: " + reportId
+        ELSE
+            PRINT "Keyword not found"
+
+    METHOD print()
+        PRINT "Report ID: " + reportId
+        PRINT "Patient: " + patientName
+        PRINT "Content: " + content
+
+
+CLASS LabReport EXTENDS MedicalReport
+    CONSTRUCTOR(reportId, patientName, content)
+        CALL super(reportId, patientName, content)
+
+    METHOD print()
+        PRINT "[Lab Report]"
+        CALL super.print()
+
+
+CLASS Prescription EXTENDS MedicalReport
+    CONSTRUCTOR(reportId, patientName, content)
+        CALL super(reportId, patientName, content)
+
+    METHOD print()
+        PRINT "[Prescription]"
+        CALL super.print()
+
+
+CLASS MedicalRecordManagerMain
+    METHOD main()
+        CREATE report1 = new LabReport(reportId, patientName, content)
+        CREATE report2 = new Prescription(reportId, patientName, content)
+
+        CALL report1.search(content)
+        CALL report1.print()
+
+        CALL report2.search(content)
+        CALL report2.print()
+
+END
