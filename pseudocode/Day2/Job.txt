@@ -1,0 +1,48 @@
+START
+
+CLASS Job
+    ATTRIBUTES:
+        jobId
+        deadline
+        processingTime
+
+    CONSTRUCTOR(jobId, deadline, processingTime)
+        SET this.jobId = jobId
+        SET this.deadline = deadline
+        SET this.processingTime = processingTime
+
+    METHOD getDetails()
+        PRINT "Job: " + jobId + ", Deadline: " + deadline + ", Processing Time: " + processingTime
+
+
+CLASS JobScheduler
+    ATTRIBUTE: priorityQueue   // stores jobs sorted by deadline first, then processingTime
+
+    CONSTRUCTOR()
+        CREATE empty priorityQueue
+
+    METHOD addJob(job)
+        INSERT job INTO priorityQueue (sorted by earliest deadline, then shortest processingTime)
+        PRINT "Job " + job.jobId + " added to scheduler"
+
+    METHOD scheduleJobs()
+        PRINT "Scheduling Jobs..."
+        WHILE priorityQueue IS NOT EMPTY
+            job = REMOVE job with HIGHEST PRIORITY (earliest deadline, shortest processing time)
+            PRINT "Executing " + job.jobId + " (Deadline: " + job.deadline + ", Time: " + job.processingTime + ")"
+        END WHILE
+
+
+CLASS JobSchedulerMain
+    METHOD main()
+        CREATE scheduler = new JobScheduler()
+
+        CREATE j1 = new Job("J1", 5, 3)
+        CREATE j2 = new Job("J2", 2, 2)
+
+        CALL scheduler.addJob(j1)
+        CALL scheduler.addJob(j2)
+
+        CALL scheduler.scheduleJobs()
+
+END

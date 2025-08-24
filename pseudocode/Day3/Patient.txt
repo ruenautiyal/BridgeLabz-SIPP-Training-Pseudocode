@@ -1,0 +1,69 @@
+START
+
+CLASS Patient
+    ATTRIBUTES:
+        patientId
+        name
+        age
+        disease
+
+    CONSTRUCTOR(patientId, name, age, disease)
+        SET this.patientId = patientId
+        SET this.name = name
+        SET this.age = age
+        SET this.disease = disease
+
+    METHOD getDetails()
+        PRINT "PatientID: " + patientId + ", Name: " + name + ", Age: " + age + ", Disease: " + disease
+
+
+CLASS PatientRecordManager
+    ATTRIBUTE: patientMap   // HashMap <patientId, Patient>
+
+    CONSTRUCTOR()
+        CREATE empty HashMap patientMap
+
+    METHOD addPatient(patient)
+        PUT (patient.patientId, patient) INTO patientMap
+        PRINT "Patient " + patient.name + " added successfully"
+
+    METHOD getPatient(patientId)
+        IF patientId EXISTS in patientMap
+            patient = GET patientMap[patientId]
+            CALL patient.getDetails()
+        ELSE
+            PRINT "Patient not found"
+
+    METHOD updatePatient(patientId, newDisease)
+        IF patientId EXISTS in patientMap
+            patient = GET patientMap[patientId]
+            SET patient.disease = newDisease
+            PRINT "Patient " + patientId + " updated with disease " + newDisease
+        ELSE
+            PRINT "Patient not found"
+
+    METHOD deletePatient(patientId)
+        IF patientId EXISTS in patientMap
+            REMOVE patientId FROM patientMap
+            PRINT "Patient " + patientId + " deleted successfully"
+        ELSE
+            PRINT "Patient not found"
+
+
+CLASS PatientRecordMain
+    METHOD main()
+        CREATE manager = new PatientRecordManager()
+
+        CREATE p1 = new Patient("P101", "Ram", 30, "Fever")
+        CREATE p2 = new Patient("P102", "Krishna", 45, "Diabetes")
+
+        CALL manager.addPatient(p1)
+        CALL manager.addPatient(p2)
+
+        CALL manager.getPatient("P101")
+        CALL manager.updatePatient("P102", "Hypertension")
+        CALL manager.getPatient("P102")
+        CALL manager.deletePatient("P101")
+        CALL manager.getPatient("P101")
+
+END

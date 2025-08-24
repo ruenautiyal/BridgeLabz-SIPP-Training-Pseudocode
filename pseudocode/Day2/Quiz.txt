@@ -1,0 +1,39 @@
+START
+
+CLASS QuizTimer
+    ATTRIBUTES:
+        timeSlots[]    // circular array storing time for each question
+        totalQuestions
+        currentIndex
+
+    CONSTRUCTOR(timeSlotsArray)
+        SET timeSlots = timeSlotsArray
+        SET totalQuestions = LENGTH of timeSlotsArray
+        SET currentIndex = 0
+
+    METHOD startTimer()
+        LOOP i FROM 1 TO totalQuestions
+            SET time = timeSlots[currentIndex]
+            PRINT "Question " + (currentIndex + 1) + " has " + time + " seconds"
+
+            WHILE time > 0
+                IF time <= 5
+                    PRINT " Warning: Only " + time + " seconds left!"
+                DECREMENT time by 1
+                WAIT 1 second
+            END WHILE
+
+            PRINT " Time up for Question " + (currentIndex + 1)
+
+            SET currentIndex = (currentIndex + 1) MOD totalQuestions
+        END LOOP
+
+
+CLASS QuizTimerMain
+    METHOD main()
+        CREATE slots = [15, 20, 10]    // time for Q1, Q2, Q3
+        CREATE timer = new QuizTimer(slots)
+
+        CALL timer.startTimer()
+
+END

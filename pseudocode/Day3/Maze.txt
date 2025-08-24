@@ -1,0 +1,65 @@
+START
+
+CLASS MazeSolver
+    ATTRIBUTES:
+        maze[][]        // 2D grid, 1 = path, 0 = wall
+        solution[][]    // stores visited path
+        rows, cols
+
+    CONSTRUCTOR(maze, rows, cols)
+        SET this.maze = maze
+        SET this.rows = rows
+        SET this.cols = cols
+        CREATE solution[rows][cols] = 0
+
+    METHOD solveMaze()
+        IF solve(0, 0) == TRUE
+            PRINT "Path Found:"
+            CALL printSolution()
+        ELSE
+            PRINT "No Path Exists"
+
+    METHOD solve(x, y)   // recursive backtracking
+        IF (x == rows-1 AND y == cols-1) AND maze[x][y] == 1
+            SET solution[x][y] = 1
+            RETURN TRUE
+
+        IF isSafe(x, y) == TRUE
+            SET solution[x][y] = 1
+
+            // Move Right
+            IF solve(x, y+1) == TRUE
+                RETURN TRUE
+
+            // Move Down
+            IF solve(x+1, y) == TRUE
+                RETURN TRUE
+
+            // BACKTRACK
+            SET solution[x][y] = 0
+            RETURN FALSE
+
+        RETURN FALSE
+
+    METHOD isSafe(x, y)
+        RETURN (x >= 0 AND x < rows AND y >= 0 AND y < cols AND maze[x][y] == 1 AND solution[x][y] == 0)
+
+    METHOD printSolution()
+        FOR i FROM 0 TO rows-1
+            FOR j FROM 0 TO cols-1
+                PRINT solution[i][j] + " "
+            PRINT new line
+
+
+CLASS MazeSolverMain
+    METHOD main()
+        CREATE maze = [
+            [1, 0, 0, 0],
+            [1, 1, 0, 1],
+            [0, 1, 0, 0],
+            [1, 1, 1, 1]
+        ]
+        CREATE solver = new MazeSolver(maze, 4, 4)
+        CALL solver.solveMaze()
+
+END

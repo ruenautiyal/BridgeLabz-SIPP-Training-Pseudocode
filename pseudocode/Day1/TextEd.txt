@@ -1,0 +1,35 @@
+START
+
+CLASS TextEditor
+    ATTRIBUTES:
+        content
+        undoStack   // stack of previous states
+
+    CONSTRUCTOR()
+        SET this.content = ""
+        SET this.undoStack = EMPTY STACK
+
+    METHOD typeText(newText)
+        PUSH content INTO undoStack     // save current state before change
+        SET content = content + newText
+        PRINT "Current Content: " + content
+
+    METHOD undo()
+        IF undoStack IS NOT EMPTY
+            SET content = POP from undoStack
+            PRINT "Undo performed. Current Content: " + content
+        ELSE
+            PRINT "Nothing to undo"
+
+
+CLASS TextEditorMain
+    METHOD main()
+        CREATE editor = new TextEditor()
+
+        CALL editor.typeText("Hello ")
+        CALL editor.typeText("World")
+        CALL editor.undo()
+        CALL editor.undo()
+        CALL editor.undo()
+
+END
